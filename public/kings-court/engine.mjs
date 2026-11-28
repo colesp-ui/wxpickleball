@@ -32,12 +32,32 @@ function* pairings(ids) {
     }
   }
 }
+const gamePriorityGap = 2;
+
+export function orderedWaitlist(state, stats = historyStats(state).stats) {
+  const size = state.round ? 6 : 12;
+  const waiting = state.queue.filter(id => !stats[id].away);
+  const held = waiting.filter(id => state.bumped?.[id] === state.round);
+  const remaining = waiting.filter(id => state.bumped?.[id] !== state.round);
+  const played = id => stats[id].w + stats[id].l;
+  const ordered = [];
+  while (remaining.length) {
+    const fewest = Math.min(...remaining.map(played));
+    const index = played(remaining[0]) - fewest >= gamePriorityGap
+      ? remaining.findIndex(id => played(id) === fewest)
+      : 0;
+    ordered.push(remaining.splice(index, 1)[0]);
+  }
+  ordered.splice(size, 0, ...held);
+  return ordered;
+}
+
 export function plan(state) {
   const opening = state.round === 0;
   const size = opening ? 12 : 6;
-  const eligible = state.queue.filter(id => !state.players.find(p => p.id === id).away);
-  if (eligible.length < size) return {size,eligible,selected:[]};
   const {stats,partners} = historyStats(state);
+  const eligible = orderedWaitlist(state, stats);
+  if (eligible.length < size) return {size,eligible,selected:[]};
   const first = eligible.slice(0,size);
   if (opening) {
     const shuffled = [...first];

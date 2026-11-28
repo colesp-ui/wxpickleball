@@ -1,4 +1,4 @@
-import {courts,empty,historyStats,plan,record,start} from "./engine.mjs";
+import {courts,empty,historyStats,orderedWaitlist,plan,record,start} from "./engine.mjs";
 
 const $ = id => document.getElementById(id);
 const key = "wx-kings-court-v1";
@@ -75,19 +75,21 @@ function renderCourts() {
 }
 function renderQueue() {
   const waiting = state.queue.map(id=>state.players.find(p=>p.id===id));
-  const active = waiting.filter(p=>!p.away);
+  const {stats} = historyStats(state);
+  const active = orderedWaitlist(state, stats).map(id=>stats[id]);
   const away = waiting.filter(p=>p.away);
   const next = candidate?.selected.length ? candidate.selected : active.slice(0,state.round?6:12).map(p=>p.id);
   $("count").textContent = active.length+" waiting";
   const row = (p,i) => {
     const upcoming = next.includes(p.id);
     const name = escape(p.name);
+    const games = stats[p.id].w + stats[p.id].l;
     const action = (type,label) => '<button type="button" data-action="'+type+'" data-id="'+p.id+'" aria-label="'+escape(label+" "+p.name)+'">'+label+'</button>';
-    return '<div class="queue-row '+(upcoming?"next":"")+'"><span class="pos">'+(p.away?"–":i+1)+'</span><b>'+name+'</b>'+
+    return '<div class="queue-row '+(upcoming?"next":"")+'"><span class="pos">'+(p.away?"–":i+1)+'</span><b>'+name+'</b><span class="games-played">'+games+(games===1?' game':' games')+'</span>'+
       (checking&&upcoming ? '<label><input type="checkbox" data-check="'+p.id+'" '+(confirmed.has(p.id)?"checked":"")+' aria-label="Confirm '+name+' is present"> Here</label>' : '')+
       (upcoming && active.length>(state.round?6:12) ? action("bump","Bump") : '')+action("away",p.away?"Return":"Away")+'</div>';
   };
-  $("queue").innerHTML = (active.length ? '<h3 class="queue-title">'+(state.round ? "Next up · 6 players" : "Opening call · 12 players")+'</h3>'+active.map(row).join("") : '<p class="hint">The waitlist is empty.</p>')+(away.length?'<h3 class="queue-title">Away</h3>'+away.map(row).join(""):"");
+  $("queue").innerHTML = (active.length ? '<h3 class="queue-title">'+(state.round ? "Next up · 6 players" : "Opening call · 12 players")+'</h3><p class="hint queue-rule">Players two or more games behind can move up.</p>'+active.map(row).join("") : '<p class="hint">The waitlist is empty.</p>')+(away.length?'<h3 class="queue-title">Away</h3>'+away.map(row).join(""):"");
 }
 function renderResults() {
   const stats = Object.values(historyStats(state).stats);
@@ -96,7 +98,7 @@ function renderResults() {
   stats.sort((a,b)=>winRate(b)-winRate(a)||b.pd-a.pd||a.name.localeCompare(b.name));
   const percent = (n,p) => played(p)?(100*n/played(p)).toFixed(1)+"%":"—";
   $("record").textContent = state.history.length+" games scored";
-  $("standings").innerHTML = stats.map((p,i)=>'<tr><td>'+(played(p)?i+1:"—")+'</td><td>'+escape(p.name)+'</td><td>'+percent(p.w,p)+'</td><td>'+percent(p.l,p)+'</td><td>'+(p.pd>0?"+":"")+p.pd+'</td><td>'+p.w+'</td><td>'+p.l+'</td></tr>').join("") || '<tr><td colspan="7">Add players to begin tracking results.</td></tr>';
+  $("standings").innerHTML = stats.map((p,i)=>'<tr><td>'+(played(p)?i+1:"—")+'</td><td>'+escape(p.name)+'</td><td>'+percent(p.w,p)+'</td><td>'+percent(p.l,p)+'</td><td>'+(p.pd>0?"+":"")+p.pd+'</td><td>'+p.w+'</td><td>'+p.l+'</td><td>'+played(p)+'</td></tr>').join("") || '<tr><td colspan="8">Add players to begin tracking results.</td></tr>';
 }
 function renderControls() {
   if (state.matches.length) {
@@ -171,11 +173,7 @@ $("queue").addEventListener("click",event=>{
     update({...state,players:state.players.map(p=>p.id===id?{...p,away:!p.away}:p)});
     return;
   }
-  const queue=state.queue.filter(current=>current!==id);
-  const active=queue.filter(current=>!state.players.find(p=>p.id===current).away);
-  const boundary=active[(state.round?6:12)-1];
-  queue.splice(queue.indexOf(boundary)+1,0,id);
-  update({...state,queue,bumped:{...state.bumped,[id]:state.round}});
+  update({...state,bumped:{...state.bumped,[id]:state.round}});
   message(names([id])+" moves to the front of the following group.");
 });
 $("controls").addEventListener("click",event=>{
