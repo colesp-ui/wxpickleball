@@ -1,0 +1,80 @@
+body:has(.crashout-handout) {
+  margin: 0;
+}
+
+body:has(.crashout-handout) .meet-format-section {
+  display: none;
+}
+
+.crashout-handout {
+  min-height: 100vh;
+  background: #f1f5f8;
+  color: #10283d;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.crashout-handout header {
+  padding: 1.25rem max(1.25rem, calc((100% - 58rem) / 2)) 2.5rem;
+  background: #071c31;
+  color: #fff;
+  border-bottom: 0.35rem solid #e51f35;
+}
+
+.crashout-handout nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.crashout-handout nav a {
+  color: inherit;
+  font-weight: 700;
+  padding-block: 0.5rem;
+}
+
+.crashout-handout h1 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.crashout-handout header p {
+  margin: 0;
+  font-size: 1.125rem;
+  font-style: italic;
+}
+
+.crashout-handout article {
+  box-sizing: border-box;
+  max-width: 60.5rem;
+  margin-inline: auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.crashout-handout section + section {
+  margin-top: 2rem;
+}
+
+.crashout-handout h2 {
+  margin-top: 0;
+}
+
+.crashout-handout ol {
+  margin: 0;
+  padding-left: 1.65rem;
+}
+
+.crashout-handout li {
+  padding: 0.65rem 0 0.65rem 0.3rem;
+  line-height: 1.5;
+}
+
+.crashout-handout li + li {
+  border-top: 1px solid #d7e0e8;
+}
+
+.crashout-handout li::marker {
+  color: #b81026;
+  font-weight: 800;
+}

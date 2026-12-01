@@ -46,3 +46,19 @@ body:has(.drills-page){margin:0;overflow:hidden}
 .drills-fullscreen-controls button{border:0;width:44px;height:40px;border-radius:8px;background:#173b56;color:#fff;font-size:30px;line-height:1;cursor:pointer}
 .drills-fullscreen-controls button:disabled{opacity:.25;cursor:default}
 @media(min-width:700px){.drills-fullscreen-image{padding-top:16px}.drills-fullscreen-image img{max-width:min(100%,560px)}}
+
+.drills-top-link {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 0.75rem;
+}
+
+.drills-handout-link {
+  color: #b81026;
+  font-size: 0.875rem;
+  font-weight: 800;
+  padding-block: 0.4rem;
+}

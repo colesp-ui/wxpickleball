@@ -9,7 +9,10 @@ export const metadata = {
 export default function DrillsPage() {
   return (
     <main className="drills-page">
-      <div className="drills-top-link"><a href="/" className="drills-back">← WX PICKLEBALL HOME</a></div>
+      <div className="drills-top-link">
+        <a href="/" className="drills-back">← WX PICKLEBALL HOME</a>
+        <a href="/keep-crashing-out" className="drills-handout-link">Keep Crashing Out!</a>
+      </div>
       <DrillViewer />
     </main>
   );
