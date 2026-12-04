@@ -307,6 +307,50 @@
       "Game 2": "11-8",
       "Game 3": "-",
       "Winner": "WX"
+    },
+    {
+      "Date": "12/3/26",
+      "Opponent": "Bountiful",
+      "Team": "Varsity",
+      "Match Type": "Boys Doubles",
+      "WX Players": "Drew Bergeson / Jack Squire",
+      "Game 1": "11-7",
+      "Game 2": "11-4",
+      "Game 3": "-",
+      "Winner": "WX"
+    },
+    {
+      "Date": "12/3/26",
+      "Opponent": "Bountiful",
+      "Team": "Varsity",
+      "Match Type": "Girls Doubles",
+      "WX Players": "Joslyn Rose / Roxanne Rose",
+      "Game 1": "10-12",
+      "Game 2": "11-3",
+      "Game 3": "11-4",
+      "Winner": "WX"
+    },
+    {
+      "Date": "12/3/26",
+      "Opponent": "Bountiful",
+      "Team": "Varsity",
+      "Match Type": "Mixed 1",
+      "WX Players": "Lillie Hope Bennion / Luke Olsen",
+      "Game 1": "11-0",
+      "Game 2": "13-11",
+      "Game 3": "-",
+      "Winner": "WX"
+    },
+    {
+      "Date": "12/3/26",
+      "Opponent": "Bountiful",
+      "Team": "Varsity",
+      "Match Type": "Mixed 2",
+      "WX Players": "Chloe Coles / Tyler Allen",
+      "Game 1": "11-5",
+      "Game 2": "11-7",
+      "Game 3": "-",
+      "Winner": "WX"
     }
   ]
 }
